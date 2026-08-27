@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int calculoPixel(double cImaginaria, double cReal, int maximoIteracoes){
+    double zReal = 0.0;
+    double zImaginaria = 0.0;
+    int contIteracoes = 0;
+    int intensidade = 0;
+
+    while (contIteracoes < maximoIteracoes && zReal * zReal + zImaginaria * zImaginaria <=4){
+        double novoReal = zReal *zReal - zImaginaria* zImaginaria + cReal;
+        double novoImaginario = 2 * zReal * zImaginaria + cImaginaria;
+
+        zReal = novoReal;
+        zImaginaria = novoImaginario;
+
+        contIteracoes++;
+    }
+
+    intensidade = (contIteracoes * 255) / maximoIteracoes;
+
+    return intensidade;
+}
+
+int main(){
+    return 0;
+}
