@@ -30,11 +30,24 @@ int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
 }
 
 void converterPixel(int x, int y, configuracoes config, double *cReal, double *cImaginaria){
-    double proporcaoX = (double)x/(config.largura -1);
-    *cReal = -2.0 + proporcaoX* 3.0;
+    if (config.largura == 1){
+        *cReal = -2.0;
+    }
 
-    double proporcaoY = (double)y / (config.altura -1);
-    *cImaginaria = -1.5 + proporcaoY* 3.0;
+    else{
+        double proporcaoX = (double)x/(config.largura -1);
+        *cReal = -2.0 + proporcaoX* 3.0;
+    }
+    
+    if (config.altura == 1){
+        *cImaginaria = -1.5;
+    }
+
+    else{
+        double proporcaoY = (double)y / (config.altura -1);
+        *cImaginaria = -1.5 + proporcaoY* 3.0;
+    }
+    
 }
 
 void executarSerial(configuracoes config, int *imagem){
@@ -62,7 +75,10 @@ int salvarImagem(configuracoes config, int *imagem){
 
     for (int i=0; i<config.altura; i++){
         for (int j=0; j<config.largura; j++){
-            fprintf(arquivo, "%d ", imagem[i * config.largura + j]);       
+            fprintf(arquivo, "%d", imagem[i * config.largura + j]);
+            if (j <config.largura - 1){
+                fprintf(arquivo, " ");
+            }    
         }
         fprintf(arquivo, "\n");
     }
@@ -93,7 +109,7 @@ int main(int argc, char *argv[]){
     int *imagem = malloc(config.largura* config.altura * sizeof(int));
 
     if (imagem == NULL){
-        printf("imagem nao foi alocada");
+        printf("imagem nao foi alocada\n");
         return 1;
     }
 
