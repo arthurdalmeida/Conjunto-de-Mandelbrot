@@ -22,6 +22,14 @@ int calculoPixel(double cImaginaria, double cReal, int maximoIteracoes){
     return intensidade;
 }
 
+void converterPixel(int x, int y, int largura, int altura, double *cReal, double *cImaginaria){
+    double proporcaoX = (double)x/(largura -1);
+    *cReal = -2.0 + proporcaoX* 3.0;
+
+    double proporcaoY = (double)y / (altura -1);
+    *cImaginaria = -1.5 + proporcaoY* 3.0;
+}
+
 int main(){
     return 0;
 }
