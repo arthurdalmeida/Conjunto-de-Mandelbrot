@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int calculoPixel(double cImaginaria, double cReal, int maximoIteracoes){
+int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
     double zReal = 0.0;
     double zImaginaria = 0.0;
     int contIteracoes = 0;
