@@ -1,6 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+typedef struct {
+    int largura;
+    int altura;
+    int maximoIteracoes;
+    int numThreads;
+} configuracoes;
+
 int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
     double zReal = 0.0;
     double zImaginaria = 0.0;
@@ -22,30 +29,30 @@ int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
     return intensidade;
 }
 
-void converterPixel(int x, int y, int largura, int altura, double *cReal, double *cImaginaria){
-    double proporcaoX = (double)x/(largura -1);
+void converterPixel(int x, int y, configuracoes config, double *cReal, double *cImaginaria){
+    double proporcaoX = (double)x/(config.largura -1);
     *cReal = -2.0 + proporcaoX* 3.0;
 
-    double proporcaoY = (double)y / (altura -1);
+    double proporcaoY = (double)y / (config.altura -1);
     *cImaginaria = -1.5 + proporcaoY* 3.0;
 }
 
-void executarSerial(int largura, int altura, int maximoIteracoes, int *imagem){
-    for (int i=0; i<altura; i++){
-        for (int j=0; j<largura; j++){
+void executarSerial(configuracoes config, int *imagem){
+    for (int i=0; i<config.altura; i++){
+        for (int j=0; j<config.largura; j++){
             double cReal;
             double cImaginaria;
 
-            converterPixel(j, i, largura, altura, &cReal, &cImaginaria);
+            converterPixel(j, i, config, &cReal, &cImaginaria);
 
-            int intensidade = calculoPixel(cReal, cImaginaria, maximoIteracoes);
+            int intensidade = calculoPixel(cReal, cImaginaria, config.maximoIteracoes);
 
-            imagem[i * largura + j] = intensidade;
+            imagem[i * config.largura + j] = intensidade;
         }
     }
 }
 
-int salvarImagem(int largura, int altura, int *imagem){
+int salvarImagem(configuracoes config, int *imagem){
     FILE *arquivo = fopen("mandelbrot_aao_serial.pgm", "w");
 
     if (arquivo == NULL){
@@ -53,9 +60,9 @@ int salvarImagem(int largura, int altura, int *imagem){
         return 1;
     }
 
-    for (int i=0; i<altura; i++){
-        for (int j=0; j<largura; j++){
-            fprintf(arquivo, "%d ", imagem[i * largura + j]);       
+    for (int i=0; i<config.altura; i++){
+        for (int j=0; j<config.largura; j++){
+            fprintf(arquivo, "%d ", imagem[i * config.largura + j]);       
         }
         fprintf(arquivo, "\n");
     }
@@ -64,33 +71,35 @@ int salvarImagem(int largura, int altura, int *imagem){
 }
 
 int main(int argc, char *argv[]){
-    int largura, altura, maximoIteracoes, numThreads;
+    configuracoes config;
 
     if (argc != 5){
         printf("os argumentos sao invalidos\n");
         return 1;
     }
 
-    largura = atoi(argv[1]);
-    altura = atoi(argv[2]);
-    maximoIteracoes = atoi(argv[3]);
-    numThreads = atoi(argv[4]);
+    
 
-    if (altura <= 0 || largura <= 0 || maximoIteracoes <= 0 || numThreads <= 0){
+    config.largura = atoi(argv[1]);
+    config.altura = atoi(argv[2]);
+    config.maximoIteracoes = atoi(argv[3]);
+    config.numThreads = atoi(argv[4]);
+
+    if (config.altura <= 0 || config.largura <= 0 || config.maximoIteracoes <= 0 || config.numThreads <= 0){
         printf("valores invalidos\n");
         return 1;
     }
 
-    int *imagem = malloc(largura* altura * sizeof(int));
+    int *imagem = malloc(config.largura* config.altura * sizeof(int));
 
     if (imagem == NULL){
         printf("imagem nao foi alocada");
         return 1;
     }
 
-    executarSerial(largura, altura, maximoIteracoes, imagem);
+    executarSerial(config, imagem);
 
-    if (salvarImagem(largura, altura, imagem) != 0){
+    if (salvarImagem(config, imagem) != 0){
         free(imagem);
         return 1;
     }
