@@ -30,6 +30,21 @@ void converterPixel(int x, int y, int largura, int altura, double *cReal, double
     *cImaginaria = -1.5 + proporcaoY* 3.0;
 }
 
+void executarSerial(int largura, int altura, int maximoIteracoes, int *imagem){
+    for (int i=0; i<altura; i++){
+        for (int j=0; j<largura; j++){
+            double cReal;
+            double cImaginaria;
+
+            converterPixel(j, i, largura, altura, &cReal, &cImaginaria);
+
+            int intensidade = calculoPixel(cReal, cImaginaria, maximoIteracoes);
+
+            imagem[i * largura + j] = intensidade;
+        }
+    }
+}
+
 int main(){
     return 0;
 }
