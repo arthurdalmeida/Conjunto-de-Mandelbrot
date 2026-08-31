@@ -134,10 +134,6 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-    for (int i=0; i< config.altura * config.largura; i++){
-        imagem[i] = 0;
-    }
-
 
     executarOpenMP(config, imagem);
     if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
