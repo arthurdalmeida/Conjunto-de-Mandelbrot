@@ -51,6 +51,25 @@ void converterPixel(int x, int y, configuracoes config, double *cReal, double *c
     
 }
 
+double tempo(){
+    return omp_get_wtime();
+}
+
+int salvarTempo(double tempoSerial, double tempoOpenMP){
+    FILE *arquivo = fopen("times.txt", "w");
+
+    if (arquivo == NULL){
+        printf("erro ao abrir o arquivo\n");
+        return 1;
+    }
+
+    fprintf(arquivo, "Serial: %f\n", tempoSerial);
+    fprintf(arquivo, "OpenMP: %f\n", tempoOpenMP);
+    fclose(arquivo);
+
+    return 0;
+}
+
 void executarSerial(configuracoes config, int *imagem){
     for (int i=0; i<config.altura; i++){
         for (int j=0; j<config.largura; j++){
@@ -127,20 +146,31 @@ int main(int argc, char *argv[]){
     }
 
 
-
+    double inicioSerial = tempo();
     executarSerial(config, imagem);
+    double tempoSerial = tempo() - inicioSerial;
+
+
     if (salvarImagem(config, imagem, "mandelbrot_aao_serial.pgm") != 0){
         free(imagem);
         return 1;
     }
 
 
+
+    double inicioOpenMP = tempo();
     executarOpenMP(config, imagem);
+    double tempoOpenMP = tempo() - inicioOpenMP;
+
     if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
         free(imagem);
         return 1;
     }
 
+    if (salvarTempo(tempoSerial, tempoOpenMP) != 0){
+        free(imagem);
+        return 1;
+    }
     
     free(imagem);
 
