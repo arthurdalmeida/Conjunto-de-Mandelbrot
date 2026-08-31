@@ -1,5 +1,5 @@
 mandelbrot: main.c
-	cc main.c -o mandelbrot
+	cc main.c -fopenmp -o mandelbrot
 
 clean:
 	rm -f mandelbrot

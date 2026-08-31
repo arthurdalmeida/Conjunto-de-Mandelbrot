@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <omp.h>
 
 typedef struct {
     int largura;
@@ -65,8 +66,22 @@ void executarSerial(configuracoes config, int *imagem){
     }
 }
 
-int salvarImagem(configuracoes config, int *imagem){
-    FILE *arquivo = fopen("mandelbrot_aao_serial.pgm", "w");
+void executarOpenMP(configuracoes config, int *imagem){
+
+    #pragma omp parallel for num_threads(config.numThreads)
+    for (int i=0; i<config.altura; i++){
+        for (int j=0; j<config.largura; j++){
+            double cReal;
+            double cImaginaria;
+            converterPixel(j, i, config, &cReal, &cImaginaria);
+            int intensidade = calculoPixel(cReal, cImaginaria, config.maximoIteracoes);
+            imagem[i * config.largura + j] = intensidade;
+        }
+    }
+}
+
+int salvarImagem(configuracoes config, int *imagem, char *nomeDoArquivo){
+    FILE *arquivo = fopen(nomeDoArquivo, "w");
 
     if (arquivo == NULL){
         printf("erro ao abrir arquivo\n");
@@ -94,8 +109,6 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-    
-
     config.largura = atoi(argv[1]);
     config.altura = atoi(argv[2]);
     config.maximoIteracoes = atoi(argv[3]);
@@ -113,13 +126,26 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-    executarSerial(config, imagem);
 
-    if (salvarImagem(config, imagem) != 0){
+
+    executarSerial(config, imagem);
+    if (salvarImagem(config, imagem, "mandelbrot_aao_serial.pgm") != 0){
         free(imagem);
         return 1;
     }
 
+    for (int i=0; i< config.altura * config.largura; i++){
+        imagem[i] = 0;
+    }
+
+
+    executarOpenMP(config, imagem);
+    if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
+        free(imagem);
+        return 1;
+    }
+
+    
     free(imagem);
 
     return 0;
