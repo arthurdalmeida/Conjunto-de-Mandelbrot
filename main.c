@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <omp.h>
+#include <pthread.h>
 
 typedef struct {
     int largura;
@@ -8,6 +9,13 @@ typedef struct {
     int maximoIteracoes;
     int numThreads;
 } configuracoes;
+
+typedef struct {
+    int inicio;
+    int fim;
+    int *imagem;
+    configuracoes config;
+} infoThreads;
 
 int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
     double zReal = 0.0;
@@ -55,7 +63,7 @@ double tempo(){
     return omp_get_wtime();
 }
 
-int salvarTempo(double tempoSerial, double tempoOpenMP){
+int salvarTempo(double tempoSerial, double tempoOpenMP, double tempoPthread1){
     FILE *arquivo = fopen("times.txt", "w");
 
     if (arquivo == NULL){
@@ -65,6 +73,7 @@ int salvarTempo(double tempoSerial, double tempoOpenMP){
 
     fprintf(arquivo, "Serial: %f\n", tempoSerial);
     fprintf(arquivo, "OpenMP: %f\n", tempoOpenMP);
+    fprintf(arquivo, "Pthread 1: %f\n", tempoPthread1);
     fclose(arquivo);
 
     return 0;
@@ -96,6 +105,46 @@ void executarOpenMP(configuracoes config, int *imagem){
             int intensidade = calculoPixel(cReal, cImaginaria, config.maximoIteracoes);
             imagem[i * config.largura + j] = intensidade;
         }
+    }
+}
+
+void *executarPthread1(void *dados){
+    infoThreads *info = (infoThreads *)dados;
+
+    for (int i=info->inicio; i<info->fim; i++){
+        for (int j=0; j<info->config.largura; j++){
+            double cReal, cImaginaria;
+
+            converterPixel(j, i, info->config, &cReal, &cImaginaria);
+            int intensidade = calculoPixel(cReal, cImaginaria, info->config.maximoIteracoes);
+            info->imagem[i * info->config.largura + j] = intensidade;
+        }
+    }
+    return NULL;
+}
+
+void pthreads(configuracoes config, int *imagem){
+    pthread_t threads[config.numThreads];
+    infoThreads infos[config.numThreads];
+
+    int linhasThread = config.altura / config.numThreads;
+
+    for (int i=0; i<config.numThreads; i++){
+        infos[i].inicio = i* linhasThread;
+        infos[i].fim = infos[i].inicio + linhasThread;
+
+        if (i == config.numThreads -1){
+            infos[i].fim = config.altura;
+        }
+
+        infos[i].imagem = imagem;
+        infos[i].config = config;
+
+        pthread_create(&threads[i], NULL, executarPthread1, &infos[i]);
+    }
+
+    for (int i=0; i<config.numThreads; i++){
+        pthread_join(threads[i], NULL);
     }
 }
 
@@ -148,30 +197,50 @@ int main(int argc, char *argv[]){
 
     double inicioSerial = tempo();
     executarSerial(config, imagem);
-    double tempoSerial = tempo() - inicioSerial;
+    
 
 
     if (salvarImagem(config, imagem, "mandelbrot_aao_serial.pgm") != 0){
         free(imagem);
         return 1;
     }
+    
+    double tempoSerial = tempo() - inicioSerial;
 
 
 
     double inicioOpenMP = tempo();
     executarOpenMP(config, imagem);
-    double tempoOpenMP = tempo() - inicioOpenMP;
+     ////////////////////////////////// LEMBRAR BOTAR DENTRO DO IF E DPS
 
     if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
         free(imagem);
         return 1;
     }
+    
+    double tempoOpenMP = tempo() - inicioOpenMP;
 
-    if (salvarTempo(tempoSerial, tempoOpenMP) != 0){
+    
+    double inicioPthread1 = tempo();
+    pthreads(config, imagem);
+    
+
+
+    if (salvarImagem(config, imagem, "mandelbrot_aao_pthread1.pgm") != 0){
         free(imagem);
         return 1;
     }
     
+    double tempoPthread1 = tempo() - inicioPthread1;
+
+
+    
+    if (salvarTempo(tempoSerial, tempoOpenMP, tempoPthread1) != 0){
+        free(imagem);
+        return 1;
+    }
+
+
     free(imagem);
 
     return 0;

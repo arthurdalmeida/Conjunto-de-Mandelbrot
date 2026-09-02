@@ -527,3 +527,70 @@ OpenMP: 0.552025
 [?2004lexit
 
 Script done on 2026-08-30 23:02:49-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-09-02 15:45:13-03:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="87" LINES="13"]
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ date [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ke
+[?2004lWed Sep  2 15:45:18 -03 2026
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ whoa mi
+[?2004larthuralmeida
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ pwd
+[?2004l/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make  clean
+[?2004lrm -f mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ke
+[?2004lcc main.c -fopenmp -pthread -o mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./ma ndelbrot 800 600 1000 4
+[?2004l[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ [K]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ cmp mande[K[K[K[K[K[K[K[K[K[7mcmp mandelbrot_aao_serial.pgm mandelbro[27m[7mt[27m[7m_aao_pthread1.pgm[27m[A[C[C[C[Ccmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm
+[?2004l[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ cmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm[A[C[C[C[C[12P./mandelbrot 800 600 1000 4
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmake[K clean
+[?2004lrm -f mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make
+[?2004lcc main.c -fopenmp -pthread -o mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./mandelbrot 8 8 100 4
+[?2004lthread 134980147594944 ta processando a linha 0
+thread 134980147594944 ta processando a linha 1
+thread 134980139202240 ta processando a linha 0
+thread 134980139202240 ta processando a linha 1
+thread 134980139202240 ta processando a linha 2
+thread 134980139202240 ta processando a linha 3
+thread 134980130809536 ta processando a linha 0
+thread 134980130809536 ta processando a linha 1
+thread 134980130809536 ta processando a linha 2
+thread 134980130809536 ta processando a linha 3
+thread 134980130809536 ta processando a linha 4
+thread 134980130809536 ta processando a linha 5
+thread 134980122416832 ta processando a linha 0
+thread 134980122416832 ta processando a linha 1
+thread 134980122416832 ta processando a linha 2
+thread 134980122416832 ta processando a linha 3
+thread 134980122416832 ta processando a linha 4
+thread 134980122416832 ta processando a linha 5
+thread 134980122416832 ta processando a linha 6
+thread 134980122416832 ta processando a linha 7
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./mandelbrot 8 8 100 4make[K clean
+[?2004lrm -f mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make clean./mandelbrot 8 8 100 4[12Pmake clean[Kmake clean./mandelbrot 8 8 100 4make[K
+[?2004lcc main.c -fopenmp -pthread -o mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make clean./mandelbrot 8 8 100 4
+[?2004lthread 127990474196672 ta processando a linha 0
+thread 127990474196672 ta processando a linha 1
+thread 127990465803968 ta processando a linha 2
+thread 127990465803968 ta processando a linha 3
+thread 127990457411264 ta processando a linha 4
+thread 127990457411264 ta processando a linha 5
+thread 127990449018560 ta processando a linha 6
+thread 127990449018560 ta processando a linha 7
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./man[K[K[K[K[K./mandelbrot 8 8 100 4make[K clean
+[?2004lrm -f mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make clean./mandelbrot 8 8 100 4make[K./mandelbrot 8 8 100 4make[K
+[?2004lcc main.c -fopenmp -pthread -o mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make
+[?2004lmake: 'mandelbrot' is up to date.
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ make clean./mandelbrot 8 8 100 4[1@0[1@0[1@0[1P[C[C[1P[1@6[1@0[1@0[C[C[C[C0 4[C[C[C[C
+[?2004l[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ [7mcmp mandelbrot_aao_serial.pgm mandelbro[27m[7mt[27m[7m_aao_pthread1.pgm[27m[A[C[C[C[Ccmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm
+[?2004l[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ cmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm[A[C[C[C[C[12P./mandelbrot 800 600 1000 4
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm[A[C[C[C[C[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthread1.pgm[A[C[C[C[C[12P./mandelbrot 800 600 1000 4
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmake[K./mandelbrot 800 600 1000 4[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmake[K[K[K[K[Kexit
+[?2004lexit
+
+Script done on 2026-09-02 16:02:18-03:00 [COMMAND_EXIT_CODE="0"]
