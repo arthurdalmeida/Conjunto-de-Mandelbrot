@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <omp.h>
 #include <pthread.h>
+#include <limits.h>
+#include <errno.h>
 
 typedef struct {
     int largura;
@@ -39,23 +41,11 @@ int calculoPixel(double cReal, double cImaginaria, int maximoIteracoes){
 }
 
 void converterPixel(int x, int y, configuracoes config, double *cReal, double *cImaginaria){
-    if (config.largura == 1){
-        *cReal = -2.0;
-    }
-
-    else{
-        double proporcaoX = (double)x/(config.largura -1);
+        double proporcaoX = (double)x/(config.largura);
         *cReal = -2.0 + proporcaoX* 3.0;
-    }
-    
-    if (config.altura == 1){
-        *cImaginaria = -1.5;
-    }
 
-    else{
-        double proporcaoY = (double)y / (config.altura -1);
+        double proporcaoY = (double)y / (config.altura);
         *cImaginaria = -1.5 + proporcaoY* 3.0;
-    }
     
 }
 
@@ -67,13 +57,12 @@ int salvarTempo(double tempoSerial, double tempoOpenMP, double tempoPthread1){
     FILE *arquivo = fopen("times.txt", "w");
 
     if (arquivo == NULL){
-        printf("erro ao abrir o arquivo\n");
         return 1;
     }
 
     fprintf(arquivo, "Serial: %f\n", tempoSerial);
     fprintf(arquivo, "OpenMP: %f\n", tempoOpenMP);
-    fprintf(arquivo, "Pthread 1: %f\n", tempoPthread1);
+    fprintf(arquivo, "Pthreads 1: %f\n", tempoPthread1);
     fclose(arquivo);
 
     return 0;
@@ -123,11 +112,12 @@ void *executarPthread1(void *dados){
     return NULL;
 }
 
-void pthreads(configuracoes config, int *imagem){
+int pthreads(configuracoes config, int *imagem){
     pthread_t threads[config.numThreads];
     infoThreads infos[config.numThreads];
 
     int linhasThread = config.altura / config.numThreads;
+    int criadas = 0;
 
     for (int i=0; i<config.numThreads; i++){
         infos[i].inicio = i* linhasThread;
@@ -140,19 +130,38 @@ void pthreads(configuracoes config, int *imagem){
         infos[i].imagem = imagem;
         infos[i].config = config;
 
-        pthread_create(&threads[i], NULL, executarPthread1, &infos[i]);
+        int resultado = pthread_create(&threads[i], NULL, executarPthread1, &infos[i]);
+
+        if (resultado != 0){
+            for (int j=0; j<criadas; j++){
+                pthread_join(threads[j], NULL);
+            }
+            return 1;
+        }
+        criadas++;
     }
 
-    for (int i=0; i<config.numThreads; i++){
-        pthread_join(threads[i], NULL);
+    int erroJoin = 0;
+
+    for (int i=0; i<criadas; i++){
+        int resultado = pthread_join(threads[i], NULL);
+
+        if (resultado != 0){
+            erroJoin = 1;
+        }
     }
+
+    if (erroJoin){
+        return 1;
+    }
+
+    return 0;
 }
 
 int salvarImagem(configuracoes config, int *imagem, char *nomeDoArquivo){
     FILE *arquivo = fopen(nomeDoArquivo, "w");
 
     if (arquivo == NULL){
-        printf("erro ao abrir arquivo\n");
         return 1;
     }
 
@@ -173,69 +182,103 @@ int main(int argc, char *argv[]){
     configuracoes config;
 
     if (argc != 5){
-        printf("os argumentos sao invalidos\n");
+        fprintf(stderr, "numero incorreto de argumentos\n");
         return 1;
     }
 
-    config.largura = atoi(argv[1]);
-    config.altura = atoi(argv[2]);
-    config.maximoIteracoes = atoi(argv[3]);
-    config.numThreads = atoi(argv[4]);
+    char *fim;
 
-    if (config.altura <= 0 || config.largura <= 0 || config.maximoIteracoes <= 0 || config.numThreads <= 0){
-        printf("valores invalidos\n");
+    errno = 0;
+    long largura = strtol(argv[1], &fim, 10);
+
+    if (errno != 0 || *fim != '\0' || largura <= 0 || largura > INT_MAX){
+        fprintf(stderr, "largura invalida\n");
         return 1;
     }
+
+    errno = 0;
+    long altura = strtol(argv[2], &fim, 10);
+
+    if (errno != 0 || *fim != '\0' || altura <= 0 || altura > INT_MAX){
+        fprintf(stderr, "altura invalida\n");
+        return 1;
+    }
+
+    errno = 0;
+    long maximoIteracoes = strtol(argv[3], &fim, 10);
+
+    if (errno != 0 || *fim != '\0' || maximoIteracoes <= 0 || maximoIteracoes > INT_MAX){
+        fprintf(stderr, "numero maximo de iteracoes invalido\n");
+        return 1;
+    }
+
+
+    errno = 0;
+    long numThreads = strtol(argv[4], &fim, 10);
+
+    if (errno != 0 || *fim != '\0' || numThreads <= 0 || numThreads > INT_MAX){
+        fprintf(stderr, "numero de threads invalido\n");
+        return 1;
+    }
+
+    config.largura = (int)largura;
+    config.altura = (int)altura;
+    config.maximoIteracoes = (int)maximoIteracoes;
+    config.numThreads = (int)numThreads;
 
     int *imagem = malloc(config.largura* config.altura * sizeof(int));
 
     if (imagem == NULL){
-        printf("imagem nao foi alocada\n");
+        fprintf(stderr, "erro na alocacao de memoria\n");
         return 1;
     }
 
 
     double inicioSerial = tempo();
     executarSerial(config, imagem);
-    
+    double tempoSerial = tempo() - inicioSerial;
 
 
     if (salvarImagem(config, imagem, "mandelbrot_aao_serial.pgm") != 0){
+        fprintf(stderr, "erro ao criar arquivo de saida serial\n");
         free(imagem);
         return 1;
     }
     
-    double tempoSerial = tempo() - inicioSerial;
-
 
 
     double inicioOpenMP = tempo();
     executarOpenMP(config, imagem);
-     ////////////////////////////////// LEMBRAR BOTAR DENTRO DO IF E DPS
-
-    if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
-        free(imagem);
-        return 1;
-    }
-    
     double tempoOpenMP = tempo() - inicioOpenMP;
 
-    
-    double inicioPthread1 = tempo();
-    pthreads(config, imagem);
-    
-
-
-    if (salvarImagem(config, imagem, "mandelbrot_aao_pthread1.pgm") != 0){
+    if (salvarImagem(config, imagem, "mandelbrot_aao_openmp.pgm") != 0){
+        fprintf(stderr, "erro ao criar arquivo de saida openmp\n");
         free(imagem);
         return 1;
     }
     
+    
+    
+    double inicioPthread1 = tempo();
+    if (pthreads(config, imagem) != 0){
+        fprintf(stderr, "erro na criacao ou sincronizacao das threads\n");
+        free(imagem);
+        return 1;
+    }
+
     double tempoPthread1 = tempo() - inicioPthread1;
 
 
+    if (salvarImagem(config, imagem, "mandelbrot_aao_pthreads1.pgm") != 0){
+        fprintf(stderr, "erro ao criar arquivo de saida pthread1\n");
+        free(imagem);
+        return 1;
+    }
+    
+
     
     if (salvarTempo(tempoSerial, tempoOpenMP, tempoPthread1) != 0){
+        fprintf(stderr, "erro ao criar arquivo de tempos\n");
         free(imagem);
         return 1;
     }
