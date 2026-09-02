@@ -53,7 +53,7 @@ double tempo(){
     return omp_get_wtime();
 }
 
-int salvarTempo(double tempoSerial, double tempoOpenMP, double tempoPthread1){
+int salvarTempo(double tempoSerial, double tempoOpenMP, double tempoPthread1, double tempoPthread2){
     FILE *arquivo = fopen("times.txt", "w");
 
     if (arquivo == NULL){
@@ -63,6 +63,7 @@ int salvarTempo(double tempoSerial, double tempoOpenMP, double tempoPthread1){
     fprintf(arquivo, "Serial: %f\n", tempoSerial);
     fprintf(arquivo, "OpenMP: %f\n", tempoOpenMP);
     fprintf(arquivo, "Pthreads 1: %f\n", tempoPthread1);
+    fprintf(arquivo, "Pthreads 2: %f\n", tempoPthread2);
     fclose(arquivo);
 
     return 0;
@@ -155,6 +156,71 @@ int pthreads1(configuracoes config, int *imagem){
         return 1;
     }
 
+    return 0;
+}
+
+void *executarPthread2(void *dados){
+    infoThreads *info = (infoThreads *)dados;
+
+    for (int i=info->inicio; i<info->fim; i++){
+        int linha = i/info->config.largura;
+        int coluna = i% info->config.largura;
+
+        double cReal;
+        double cImaginaria;
+
+        converterPixel(coluna, linha, info->config, &cReal, &cImaginaria);
+
+        int intensidade = calculoPixel(cReal, cImaginaria, info->config.maximoIteracoes);
+
+        info->imagem[i] = intensidade;
+    }
+    return NULL;
+}
+
+int pthreads2(configuracoes config, int *imagem){
+    pthread_t threads[config.numThreads];
+    infoThreads infos[config.numThreads];
+
+    int totalPixels = config.largura * config.altura;
+    int pixelsThread = totalPixels / config.numThreads;
+
+    int qtdCriadas = 0;
+
+    for (int i=0; i<config.numThreads; i++){
+        infos[i].inicio = i*pixelsThread;
+        infos[i].fim = infos[i].inicio + pixelsThread;
+
+        if (i == config.numThreads -1){
+            infos[i].fim = totalPixels;
+        }
+
+        infos[i].imagem = imagem;
+        infos[i].config = config;
+
+        int resultado = pthread_create(&threads[i], NULL, executarPthread2, &infos[i]);
+
+        if (resultado != 0){
+            for (int j=0; j<qtdCriadas; j++){
+                pthread_join(threads[j], NULL);
+            }
+            return 1;
+        }
+        qtdCriadas++;
+    }
+    int erroJoin = 0;
+
+    for (int i=0; i<qtdCriadas; i++){
+        int resultado = pthread_join(threads[i], NULL);
+
+        if (resultado != 0){
+            erroJoin = 1;
+        }
+    }
+
+    if (erroJoin){
+        return 1;
+    }
     return 0;
 }
 
@@ -261,7 +327,7 @@ int main(int argc, char *argv[]){
     
     double inicioPthread1 = tempo();
     if (pthreads1(config, imagem) != 0){
-        fprintf(stderr, "erro na criacao ou sincronizacao das threads\n");
+        fprintf(stderr, "erro na criacao ou sincronizacao das threads pthreads1\n");
         free(imagem);
         return 1;
     }
@@ -274,10 +340,28 @@ int main(int argc, char *argv[]){
         free(imagem);
         return 1;
     }
+
+
+
+    double inicioPthread2 = tempo();
+
+    if (pthreads2(config, imagem) != 0){
+        fprintf(stderr, "erro na criacao ou sincronizacao das threads pthreads2\n");
+        free(imagem);
+        return 1;
+    }
+
+    double tempoPthread2 = tempo() - inicioPthread2;
+
+    if (salvarImagem(config, imagem, "mandelbrot_aao_pthreads2.pgm") != 0){
+        fprintf(stderr, "erro ao criar arquivo de saida pthreads2\n");
+        free(imagem);
+        return 1;
+    }
     
 
     
-    if (salvarTempo(tempoSerial, tempoOpenMP, tempoPthread1) != 0){
+    if (salvarTempo(tempoSerial, tempoOpenMP, tempoPthread1, tempoPthread2) != 0){
         fprintf(stderr, "erro ao criar arquivo de tempos\n");
         free(imagem);
         return 1;
