@@ -112,7 +112,7 @@ void *executarPthread1(void *dados){
     return NULL;
 }
 
-int pthreads(configuracoes config, int *imagem){
+int pthreads1(configuracoes config, int *imagem){
     pthread_t threads[config.numThreads];
     infoThreads infos[config.numThreads];
 
@@ -260,7 +260,7 @@ int main(int argc, char *argv[]){
     
     
     double inicioPthread1 = tempo();
-    if (pthreads(config, imagem) != 0){
+    if (pthreads1(config, imagem) != 0){
         fprintf(stderr, "erro na criacao ou sincronizacao das threads\n");
         free(imagem);
         return 1;
@@ -270,7 +270,7 @@ int main(int argc, char *argv[]){
 
 
     if (salvarImagem(config, imagem, "mandelbrot_aao_pthreads1.pgm") != 0){
-        fprintf(stderr, "erro ao criar arquivo de saida pthread1\n");
+        fprintf(stderr, "erro ao criar arquivo de saida pthreads1\n");
         free(imagem);
         return 1;
     }
