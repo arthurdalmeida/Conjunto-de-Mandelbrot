@@ -737,3 +737,20 @@ Pthreads 2: 0.000601
 [?2004lexit
 
 Script done on 2026-09-02 20:00:57-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-09-02 22:15:54-03:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="167" LINES="25"]
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ date
+[?2004lWed Sep  2 22:15:57 -03 2026
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ mandelbrot.mandelbrot/mandelbrot[C[C[C[C[C[C[C[C[C[C 4 4 50 1
+[?2004lbash: ./mandelbrot: No such file or directory
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./mandelbrot 4 4 50 1date[Kexitcat times.txtmp mandelbrot_aao_serial.pgm mandelbrot_aao_pthreads2.pgm1.pgm2.pgmat times.txt[Kexit[K[K[K[K[Kmake
+[?2004lcc main.c -fopenmp -pthread -o mandelbrot
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ ./mandelbrot 4 4 50 4
+[?2004l[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ cat mandelbrot_aao_openmp.pgm
+[?2004l5 10 10 10
+5 15 30 25
+255 255 255 255
+5 15 30 25
+[?2004h]0;arthuralmeida@tucano-maquina: /mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[01;32marthuralmeida@tucano-maquina[00m:[01;34m/mnt/c/Users/almei/Mandelbrot/Conjunto-de-Mandelbrot[00m$ exit
+[?2004lexit
+
+Script done on 2026-09-02 22:17:14-03:00 [COMMAND_EXIT_CODE="0"]
