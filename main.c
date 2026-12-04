@@ -231,6 +231,8 @@ int salvarImagem(configuracoes config, int *imagem, char *nomeDoArquivo){
         return 1;
     }
 
+    fprintf(arquivo, "P2\n%d %d\n255\n", config.largura, config.altura);
+
     for (int i=0; i<config.altura; i++){
         for (int j=0; j<config.largura; j++){
             fprintf(arquivo, "%d", imagem[i * config.largura + j]);
